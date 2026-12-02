@@ -1,15 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout style="?android:attr/buttonBarStyle" xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="16dp"
-    android:background="#2c2c2c">
+    android:padding="16dp">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="🔑 API Key Management"
+        android:text="@string/api_key_management"
         android:textSize="20sp"
         android:textStyle="bold"
         android:textColor="#ffffff"
@@ -21,7 +20,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Manage multiple API keys for better rate limiting and reliability"
+        android:text="@string/manage_multiple_api_keys_for_better_rate"
         android:textSize="14sp"
         android:textColor="#ffffff"
         android:gravity="center"
@@ -29,11 +28,11 @@
         android:padding="8dp"
         android:layout_marginBottom="16dp" />
 
-    <Button
+    <Button style="?android:attr/buttonBarButtonStyle"
         android:id="@+id/btn_add_api_key"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="➕ Add New API Key"
+        android:text="@string/add_new_api_key"
         android:layout_marginBottom="16dp"
         android:background="#2196f3"
         android:textColor="#ffffff"
@@ -61,23 +60,23 @@
         android:orientation="horizontal"
         android:layout_marginTop="16dp">
 
-        <Button
+        <Button style="?android:attr/buttonBarButtonStyle"
             android:id="@+id/btn_reset_failed"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="🔄 Reset Failed"
+            android:text="@string/reset_failed"
             android:layout_marginEnd="4dp"
             android:background="#ff9800"
             android:textColor="#ffffff"
             android:textStyle="bold" />
 
-        <Button
+        <Button style="?android:attr/buttonBarButtonStyle"
             android:id="@+id/btn_test_keys"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="🧪 Test All Keys"
+            android:text="@string/test_all_keys"
             android:layout_marginStart="4dp"
             android:background="#9c27b0"
             android:textColor="#ffffff"
@@ -88,7 +87,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="💡 Tip: Add multiple keys to avoid rate limits"
+        android:text="@string/tip_add_multiple_keys_to_avoid_rate_limi"
         android:textSize="14sp"
         android:textColor="#ffffff"
         android:background="#3c3c3c"

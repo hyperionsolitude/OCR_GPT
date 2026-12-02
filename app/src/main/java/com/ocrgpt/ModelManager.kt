@@ -2,6 +2,7 @@ package com.ocrgpt
 
 import android.content.Context
 import android.content.SharedPreferences
+import androidx.core.content.edit
 import android.util.Log
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -67,10 +68,7 @@ class ModelManager(
         selectedModels.forEach { modelId ->
             jsonArray.put(modelId)
         }
-        sharedPreferences
-            .edit()
-            .putString(SELECTED_MODELS_KEY, jsonArray.toString())
-            .apply()
+        sharedPreferences.edit { putString(SELECTED_MODELS_KEY, jsonArray.toString()) }
         Log.d(TAG, "Saved ${selectedModels.size} selected models")
     }
 

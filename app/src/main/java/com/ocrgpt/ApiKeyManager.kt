@@ -2,6 +2,7 @@ package com.ocrgpt
 
 import android.content.Context
 import android.content.SharedPreferences
+import androidx.core.content.edit
 import android.util.Log
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -54,18 +55,16 @@ class ApiKeyManager(
     }
 
     private fun saveApiKeys() {
-        val editor = sharedPreferences.edit()
-        editor.putInt(KEY_COUNT, apiKeys.size)
-
-        apiKeys.forEachIndexed { index, apiKey ->
-            editor.putString("${KEY_PREFIX}${index}_key", apiKey.key)
-            editor.putString("${KEY_PREFIX}${index}_name", apiKey.name)
-            editor.putBoolean("${KEY_PREFIX}${index}_active", apiKey.isActive)
-            editor.putInt("${KEY_PREFIX}${index}_usage", apiKey.usageCount)
-            editor.putLong("${KEY_PREFIX}${index}_last_used", apiKey.lastUsed)
+        sharedPreferences.edit {
+            putInt(KEY_COUNT, apiKeys.size)
+            apiKeys.forEachIndexed { index, apiKey ->
+                putString("${KEY_PREFIX}${index}_key", apiKey.key)
+                putString("${KEY_PREFIX}${index}_name", apiKey.name)
+                putBoolean("${KEY_PREFIX}${index}_active", apiKey.isActive)
+                putInt("${KEY_PREFIX}${index}_usage", apiKey.usageCount)
+                putLong("${KEY_PREFIX}${index}_last_used", apiKey.lastUsed)
+            }
         }
-
-        editor.apply()
         Log.d(TAG, "Saved ${apiKeys.size} API keys")
     }
 

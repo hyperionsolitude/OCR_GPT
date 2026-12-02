@@ -4,7 +4,6 @@
     android:layout_height="wrap_content"
     android:orientation="horizontal"
     android:padding="12dp"
-    android:background="#3c3c3c"
     android:layout_marginBottom="4dp"
     android:gravity="center_vertical"
     android:elevation="1dp">
@@ -25,7 +24,7 @@
             android:id="@+id/tv_model_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Model Name"
+            android:text="@string/model_name"
             android:textSize="16sp"
             android:textStyle="bold"
             android:textColor="#ffffff" />
@@ -34,7 +33,7 @@
             android:id="@+id/tv_model_id"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="model-id"
+            android:text="@string/model_id"
             android:textSize="12sp"
             android:textColor="#cccccc"
             android:layout_marginTop="2dp" />
@@ -45,8 +44,8 @@
         android:id="@+id/tv_model_category"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="TEXT"
-        android:textSize="10sp"
+        android:text="@string/text"
+        android:textSize="11sp"
         android:textColor="#4caf50"
         android:background="#e8f5e8"
         android:padding="4dp"

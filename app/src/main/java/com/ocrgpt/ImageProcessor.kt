@@ -2,6 +2,7 @@ package com.ocrgpt
 
 import android.content.Context
 import android.graphics.Bitmap
+import androidx.core.graphics.scale
 import android.graphics.BitmapFactory
 import android.graphics.Matrix
 import android.net.Uri
@@ -105,7 +106,7 @@ class ImageProcessor(
         val newWidth = (width * scale).toInt()
         val newHeight = (height * scale).toInt()
 
-        return Bitmap.createScaledBitmap(bitmap, newWidth, newHeight, true)
+        return bitmap.scale(newWidth, newHeight)
     }
 
     fun saveImageToGallery(

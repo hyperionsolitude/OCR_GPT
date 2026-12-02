@@ -8,7 +8,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Cropped Image Review"
+        android:text="@string/cropped_image_review"
         android:textSize="18sp"
         android:textStyle="bold"
         android:gravity="center"
@@ -27,7 +27,7 @@
         android:id="@+id/close_button"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Close"
+        android:text="@string/close"
         android:layout_marginTop="12dp"
         android:textSize="14sp" />
 

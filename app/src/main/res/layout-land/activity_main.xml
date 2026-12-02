@@ -8,7 +8,7 @@
     android:fillViewport="true"
     tools:context=".MainActivity">
 
-<LinearLayout
+<LinearLayout style="?android:attr/buttonBarStyle"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:baselineAligned="false" android:orientation="horizontal">
@@ -17,19 +17,19 @@
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="match_parent"
-        android:layout_weight="1"
+        android:layout_weight="1" tools:ignore="NestedWeights"
         android:orientation="vertical"
         android:padding="8dp">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="OCR GPT"
+            android:text="@string/ocr_gpt"
             android:textSize="20sp"
             android:textStyle="bold"
             android:gravity="center"
             android:layout_marginBottom="8dp"
-            android:contentDescription="OCR GPT - AI-powered text recognition and analysis app" />
+            android:contentDescription="@string/ocr_gpt_ai_powered_text_recognition_and" />
 
         <!-- Mode and Action Buttons -->
         <LinearLayout
@@ -43,44 +43,40 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="📷 OCR"
+                android:text="@string/ocr"
                 android:layout_marginEnd="2dp"
-                android:textSize="10sp"
-                android:contentDescription="Toggle between OCR mode and Chat mode"
-                style="@style/Widget.AppCompat.Button.Colored" />
+                android:textSize="11sp"
+                android:contentDescription="@string/toggle_between_ocr_mode_and_chat_mode" style="@style/Widget.AppCompat.Button.Colored" />
 
             <Button
                 android:id="@+id/btn_new_conversation"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="🆕 Chat"
+                android:text="@string/chat"
                 android:layout_marginStart="2dp"
                 android:layout_marginEnd="2dp"
-                android:textSize="10sp"
-                android:contentDescription="Start new conversation"
-                style="@style/Widget.AppCompat.Button.Colored" />
+                android:textSize="11sp"
+                android:contentDescription="@string/start_new_conversation" style="@style/Widget.AppCompat.Button.Colored" />
 
             <Button
                 android:id="@+id/btn_clear"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="🗑️ Clear"
+                android:text="@string/clear"
                 android:layout_marginStart="2dp"
                 android:layout_marginEnd="2dp"
-                android:textSize="10sp"
-                style="@style/Widget.AppCompat.Button.Colored" />
+                android:textSize="11sp" style="@style/Widget.AppCompat.Button.Colored" />
 
             <Button
                 android:id="@+id/btn_settings"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="⚙️ Settings"
+                android:text="@string/settings"
                 android:layout_marginStart="2dp"
-                android:textSize="10sp"
-                style="@style/Widget.AppCompat.Button.Colored" />
+                android:textSize="11sp" style="@style/Widget.AppCompat.Button.Colored" />
 
         </LinearLayout>
 
@@ -102,50 +98,50 @@
             android:orientation="horizontal"
             android:layout_marginBottom="8dp">
 
-            <Button
+            <Button style="?android:attr/buttonBarButtonStyle"
                 android:id="@+id/btn_capture"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Capture"
+                android:text="@string/capture"
                 android:layout_marginEnd="4dp"
                 android:textSize="12sp" />
 
-            <Button
+            <Button style="?android:attr/buttonBarButtonStyle"
                 android:id="@+id/btn_gallery"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Gallery"
+                android:text="@string/gallery"
                 android:layout_marginStart="4dp"
                 android:textSize="12sp" />
 
         </LinearLayout>
 
         <!-- Process and Review Buttons -->
-        <Button
+        <Button style="?android:attr/buttonBarButtonStyle"
             android:id="@+id/btn_process"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Process OCR"
+            android:text="@string/process_ocr"
             android:layout_marginBottom="4dp"
             android:enabled="false"
             android:textSize="12sp" />
 
-        <Button
+        <Button style="?android:attr/buttonBarButtonStyle"
             android:id="@+id/btn_send_ai"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Send to AI"
+            android:text="@string/send_to_ai"
             android:layout_marginBottom="4dp"
             android:enabled="false"
             android:textSize="12sp" />
 
-        <Button
+        <Button style="?android:attr/buttonBarButtonStyle"
             android:id="@+id/btn_review_image"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Review Image"
+            android:text="@string/review_image"
             android:layout_marginBottom="8dp"
             android:enabled="false"
             android:textSize="12sp" />
@@ -160,7 +156,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Model:"
+                android:text="@string/model"
                 android:textStyle="bold"
                 android:layout_gravity="center_vertical"
                 android:layout_marginEnd="4dp"
@@ -188,7 +184,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Prompt:"
+            android:text="@string/prompt"
             android:textStyle="bold"
             android:textColor="@android:color/black"
             android:textSize="16sp"
@@ -215,20 +211,20 @@
                 android:scrollbars="vertical"
                 android:gravity="top|start"
                 android:inputType="textMultiLine|textCapSentences"
-                android:hint="Prompt will appear here..."
+                android:hint="@string/prompt_will_appear_here"
                 android:overScrollMode="always"
                 android:fadeScrollbars="false"
                 android:imeOptions="actionDone"
                 android:importantForAutofill="no" />
 
-            <Button
+            <Button style="?android:attr/buttonBarButtonStyle"
                 android:id="@+id/btn_copy_ocr"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Copy"
+                android:text="@string/copy"
                 android:layout_marginStart="4dp"
                 android:layout_gravity="top"
-                android:textSize="10sp" />
+                android:textSize="11sp" />
 
         </LinearLayout>
 
@@ -236,7 +232,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="AI Response:"
+            android:text="@string/ai_response"
             android:textStyle="bold"
             android:textColor="@android:color/black"
             android:textSize="16sp"
@@ -261,14 +257,14 @@
                 android:scrollbarStyle="outsideOverlay"
                 android:overScrollMode="always" />
 
-            <Button
+            <Button style="?android:attr/buttonBarButtonStyle"
                 android:id="@+id/btn_copy_ai"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Copy"
+                android:text="@string/copy"
                 android:layout_marginStart="4dp"
                 android:layout_gravity="top"
-                android:textSize="10sp" />
+                android:textSize="11sp" />
 
         </LinearLayout>
 

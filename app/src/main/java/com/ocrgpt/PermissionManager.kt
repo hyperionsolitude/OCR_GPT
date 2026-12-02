@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
+import android.annotation.SuppressLint
 import android.util.Log
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -22,11 +23,20 @@ class PermissionManager(
                 Manifest.permission.READ_EXTERNAL_STORAGE,
             )
 
+        @SuppressLint("InlinedApi")
         private val REQUIRED_PERMISSIONS_API_33_PLUS =
-            arrayOf(
-                Manifest.permission.CAMERA,
-                Manifest.permission.READ_MEDIA_IMAGES,
-            )
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                arrayOf(
+                    Manifest.permission.CAMERA,
+                    Manifest.permission.READ_MEDIA_IMAGES,
+                    Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED,
+                )
+            } else {
+                arrayOf(
+                    Manifest.permission.CAMERA,
+                    Manifest.permission.READ_MEDIA_IMAGES,
+                )
+            }
     }
 
     fun getRequiredPermissions(): Array<String> =
@@ -50,7 +60,14 @@ class PermissionManager(
         ) == PackageManager.PERMISSION_GRANTED
 
     fun hasStoragePermission(): Boolean =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE &&
+            (
+                ContextCompat.checkSelfPermission(context, Manifest.permission.READ_MEDIA_IMAGES) == PackageManager.PERMISSION_GRANTED ||
+                    ContextCompat.checkSelfPermission(context, Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED) == PackageManager.PERMISSION_GRANTED
+            )
+        ) {
+            true
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             ContextCompat.checkSelfPermission(
                 context,
                 Manifest.permission.READ_MEDIA_IMAGES,
@@ -84,11 +101,7 @@ class PermissionManager(
     fun shouldShowRationale(permission: String): Boolean =
         try {
             if (context is androidx.activity.ComponentActivity) {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                    ActivityCompat.shouldShowRequestPermissionRationale(context, permission)
-                } else {
-                    false
-                }
+                ActivityCompat.shouldShowRequestPermissionRationale(context, permission)
             } else {
                 false
             }

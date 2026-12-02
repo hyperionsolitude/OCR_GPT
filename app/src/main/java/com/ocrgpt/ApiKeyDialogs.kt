@@ -69,7 +69,7 @@ class ApiKeyDialogs(
         val apiKeys = apiKeyManager.getAllApiKeys()
 
         apiKeys.forEachIndexed { index, apiKey ->
-            val keyView = LayoutInflater.from(activity).inflate(R.layout.item_api_key, null)
+            val keyView = LayoutInflater.from(activity).inflate(R.layout.item_api_key, layout, false)
             val checkbox = keyView.findViewById<CheckBox>(R.id.checkbox_active)
             val nameText = keyView.findViewById<TextView>(R.id.tv_key_name)
             val previewText = keyView.findViewById<TextView>(R.id.tv_key_preview)
@@ -80,8 +80,8 @@ class ApiKeyDialogs(
 
             checkbox.isChecked = apiKey.isActive
             nameText.text = apiKey.name
-            previewText.text = "${apiKey.key.take(PREVIEW_START)}...${apiKey.key.takeLast(PREVIEW_END)}"
-            usageText.text = "${apiKey.usageCount} uses"
+            previewText.text = activity.getString(R.string.api_key_preview_format, apiKey.key.take(PREVIEW_START), apiKey.key.takeLast(PREVIEW_END))
+            usageText.text = activity.resources.getQuantityString(R.plurals.api_key_usage_count, apiKey.usageCount, apiKey.usageCount)
             lastUsedText.text = uiHelper.formatValue(apiKey.lastUsed, UIHelper.FormatType.TIME)
 
             checkbox.setOnCheckedChangeListener { _, isChecked ->

@@ -1,6 +1,7 @@
 package com.ocrgpt
 
 import android.net.Uri
+import androidx.core.net.toUri
 import android.os.Bundle
 import android.widget.Button
 import android.widget.ImageView
@@ -16,7 +17,7 @@ class ReviewImageActivity : AppCompatActivity() {
         val imageUriString = intent.getStringExtra("image_uri")
 
         imageUriString?.let { uriString ->
-            val uri = Uri.parse(uriString)
+            val uri = uriString.toUri()
             imageView.setImageURI(uri)
         }
 

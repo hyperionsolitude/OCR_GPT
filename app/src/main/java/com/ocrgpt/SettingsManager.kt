@@ -2,6 +2,7 @@ package com.ocrgpt
 
 import android.content.Context
 import android.content.SharedPreferences
+import androidx.core.content.edit
 import android.util.Log
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
@@ -33,7 +34,7 @@ class SettingsManager(
         when (action) {
             "get" -> prefs.getString(PREFS_KEY_API_KEY, "") ?: ""
             "save" -> {
-                prefs.edit().putString(PREFS_KEY_API_KEY, value).apply()
+                prefs.edit { putString(PREFS_KEY_API_KEY, value) }
                 null
             }
             else -> null
@@ -46,7 +47,7 @@ class SettingsManager(
         when (action) {
             "get" -> prefs.getStringSet(PREFS_KEY_SELECTED_MODELS, emptySet()) ?: emptySet()
             "save" -> {
-                prefs.edit().putStringSet(PREFS_KEY_SELECTED_MODELS, models).apply()
+                prefs.edit { putStringSet(PREFS_KEY_SELECTED_MODELS, models) }
                 null
             }
             else -> null
@@ -59,7 +60,7 @@ class SettingsManager(
         when (action) {
             "get" -> prefs.getBoolean(PREFS_KEY_AUTO_COPY, false)
             "set" -> {
-                prefs.edit().putBoolean(PREFS_KEY_AUTO_COPY, enabled ?: false).apply()
+                prefs.edit { putBoolean(PREFS_KEY_AUTO_COPY, enabled ?: false) }
                 null
             }
             else -> null
@@ -72,7 +73,7 @@ class SettingsManager(
         when (action) {
             "get" -> prefs.getBoolean(PREFS_KEY_SHOW_TIMESTAMPS, true)
             "set" -> {
-                prefs.edit().putBoolean(PREFS_KEY_SHOW_TIMESTAMPS, enabled ?: true).apply()
+                prefs.edit { putBoolean(PREFS_KEY_SHOW_TIMESTAMPS, enabled ?: true) }
                 null
             }
             else -> null
@@ -85,7 +86,7 @@ class SettingsManager(
         when (action) {
             "get" -> prefs.getString(PREFS_KEY_DEFAULT_MODEL, DEFAULT_MODEL) ?: DEFAULT_MODEL
             "set" -> {
-                prefs.edit().putString(PREFS_KEY_DEFAULT_MODEL, model).apply()
+                prefs.edit { putString(PREFS_KEY_DEFAULT_MODEL, model) }
                 null
             }
             else -> null

@@ -1,14 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">OCR GPT</string>
-    <string name="capture">Capture</string>
-    <string name="gallery">Gallery</string>
-    <string name="process_ocr">Process OCR</string>
-    <string name="extracted_text">Extracted Text:</string>
-    <string name="ai_response">AI Response:</string>
-    <string name="no_text_extracted">No text extracted yet&#8230;</string>
-    <string name="no_ai_response">No AI response yet&#8230;</string>
-    <string name="processing">Processing&#8230;</string>
     <string name="image_preview_desc">Image preview</string>
     <string name="review_image_desc">Cropped image preview</string>
     <string name="api_key_default_name">API Key %1$d</string>
@@ -17,6 +9,63 @@
     <string name="api_key_added">API key added successfully</string>
     <string name="api_key_add_failed">Failed to add API key</string>
     <string name="add">Add</string>
-    <string name="error_processing">Error processing image</string>
-    <string name="camera_permission_required">Camera permission is required</string>
+
+    <!-- Hardcoded text extracted -->
+    <string name="ocr_gpt">OCR GPT</string>
+    <string name="ocr_gpt_ai_powered_text_recognition_and">OCR GPT - AI-powered text recognition and analysis app</string>
+    <string name="ocr">📷 OCR</string>
+    <string name="toggle_between_ocr_mode_and_chat_mode">Toggle between OCR mode and Chat mode</string>
+    <string name="chat">🆕 Chat</string>
+    <string name="start_new_conversation">Start new conversation</string>
+    <string name="clear">🗑️ Clear</string>
+    <string name="settings">⚙️ Settings</string>
+    <string name="capture">Capture</string>
+    <string name="gallery">Gallery</string>
+    <string name="process_ocr">Process OCR</string>
+    <string name="send_to_ai">Send to AI</string>
+    <string name="review_cropped_image">Review Cropped Image</string>
+    <string name="ai_model">AI Model:</string>
+    <string name="review_image">Review Image</string>
+    <string name="model">Model:</string>
+    <string name="prompt">Prompt:</string>
+    <string name="prompt_will_appear_here">Prompt will appear here…</string>
+    <string name="copy">Copy</string>
+    <string name="ai_response">AI Response:</string>
+    <string name="cropped_image_review">Cropped Image Review</string>
+    <string name="close">Close</string>
+    <string name="api_key_management">🔑 API Key Management</string>
+    <string name="manage_multiple_api_keys_for_better_rate">Manage multiple API keys for better rate limiting and reliability</string>
+    <string name="add_new_api_key">➕ Add New API Key</string>
+    <string name="reset_failed">🔄 Reset Failed</string>
+    <string name="test_all_keys">🧪 Test All Keys</string>
+    <string name="tip_add_multiple_keys_to_avoid_rate_limi">💡 Tip: Add multiple keys to avoid rate limits</string>
+    <string name="select_ai_models">🤖 Select AI Models</string>
+    <string name="select_all">✅ Select All</string>
+    <string name="deselect_all">❌ Deselect All</string>
+    <string name="selected_0_models">Selected: 0 models</string>
+    <string name="tip_select_multiple_models_to_compare_re">💡 Tip: Select multiple models to compare responses</string>
+    <string name="api_key_name">API Key Name</string>
+    <string name="s_0_uses">0 uses</string>
+    <string name="never">Never</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="model_name">Model Name</string>
+    <string name="model_id">model-id</string>
+    <string name="text">TEXT</string>
+    <string name="crop_image">Crop</string>
+    <string name="image_to_crop">Image to crop</string>
+    <string name="api_key_preview_placeholder">gsk_**…</string>
+    <string name="api_key_preview_format">%1$s…%2$s</string>
+    <plurals name="api_key_usage_count">
+        <item quantity="one">%1$d use</item>
+        <item quantity="other">%1$d uses</item>
+    </plurals>
+    <plurals name="selected_models_count">
+        <item quantity="one">Selected: %1$d model</item>
+        <item quantity="other">Selected: %1$d models</item>
+    </plurals>
+    <string name="no_text_found_tips">No text found in the image. Try:
+- Using a clearer image
+- Ensuring text is well-lit
+- Checking text orientation</string>
 </resources> 

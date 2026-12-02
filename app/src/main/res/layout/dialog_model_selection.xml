@@ -1,15 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout style="?android:attr/buttonBarStyle" xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="16dp"
-    android:background="#2c2c2c">
+    android:padding="16dp">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="🤖 Select AI Models"
+        android:text="@string/select_ai_models"
         android:textSize="20sp"
         android:textStyle="bold"
         android:textColor="#ffffff"
@@ -24,23 +23,23 @@
         android:orientation="horizontal"
         android:layout_marginBottom="12dp">
 
-        <Button
+        <Button style="?android:attr/buttonBarButtonStyle"
             android:id="@+id/btn_select_all"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="✅ Select All"
+            android:text="@string/select_all"
             android:layout_marginEnd="4dp"
             android:background="#4caf50"
             android:textColor="#ffffff"
             android:textStyle="bold" />
 
-        <Button
+        <Button style="?android:attr/buttonBarButtonStyle"
             android:id="@+id/btn_deselect_all"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="❌ Deselect All"
+            android:text="@string/deselect_all"
             android:layout_marginStart="4dp"
             android:background="#f44336"
             android:textColor="#ffffff"
@@ -52,7 +51,7 @@
         android:id="@+id/tv_selected_count"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Selected: 0 models"
+        android:text="@string/selected_0_models"
         android:textSize="16sp"
         android:textColor="#ffffff"
         android:textStyle="bold"
@@ -79,7 +78,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="💡 Tip: Select multiple models to compare responses"
+        android:text="@string/tip_select_multiple_models_to_compare_re"
         android:textSize="14sp"
         android:textColor="#ffffff"
         android:background="#3c3c3c"

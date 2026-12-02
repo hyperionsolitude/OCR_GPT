@@ -7,12 +7,14 @@ import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
+import androidx.core.graphics.withSave
 import android.graphics.Color
 import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Rect
 import android.graphics.RectF
 import android.net.Uri
+import androidx.core.net.toUri
 import android.os.Bundle
 import android.util.Log
 import android.view.MotionEvent
@@ -61,7 +63,7 @@ class CustomCropActivity : AppCompatActivity() {
         cropButton = findViewById(R.id.btn_crop)
         cancelButton = findViewById(R.id.btn_cancel)
 
-        imageUri = uriString?.let { Uri.parse(it) }
+        imageUri = uriString?.let { it.toUri() }
         if (imageUri == null) {
             Toast.makeText(this, "No image provided", Toast.LENGTH_SHORT).show()
             Log.e("CustomCrop", "No image provided, finishing activity.")
@@ -140,13 +142,7 @@ class CustomCropActivity : AppCompatActivity() {
     private fun fixImageOrientation(bitmap: Bitmap): Bitmap =
         try {
             val inputStream = contentResolver.openInputStream(imageUri!!)
-            val exif =
-                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N) {
-                    androidx.exifinterface.media.ExifInterface(inputStream!!)
-                } else {
-                    @Suppress("DEPRECATION")
-                    androidx.exifinterface.media.ExifInterface(imageUri!!.path!!)
-                }
+            val exif = androidx.exifinterface.media.ExifInterface(inputStream!!)
             inputStream?.close()
 
             val orientation =
@@ -593,15 +589,15 @@ class CropOverlayView
             canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), overlayPaint)
 
             // Clear the crop area
-            canvas.save()
-            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-                canvas.clipOutRect(cropRect)
-            } else {
-                @Suppress("DEPRECATION")
-                canvas.clipRect(cropRect, android.graphics.Region.Op.DIFFERENCE)
+            canvas.withSave {
+                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                    clipOutRect(cropRect)
+                } else {
+                    @Suppress("DEPRECATION")
+                    clipRect(cropRect, android.graphics.Region.Op.DIFFERENCE)
+                }
+                drawRect(0f, 0f, width.toFloat(), height.toFloat(), overlayPaint)
             }
-            canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), overlayPaint)
-            canvas.restore()
 
             // Draw crop rectangle border
             canvas.drawRect(cropRect, paint)
@@ -635,10 +631,16 @@ class CropOverlayView
                 }
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                     parent.requestDisallowInterceptTouchEvent(false)
+                    if (event.action == MotionEvent.ACTION_UP) performClick()
                 }
             }
 
             return handled || super.onTouchEvent(event)
+        }
+
+        override fun performClick(): Boolean {
+            super.performClick()
+            return true
         }
 
         private fun handleTouchInteraction(

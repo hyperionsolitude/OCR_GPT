@@ -5,6 +5,7 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import androidx.core.net.toUri
 import android.provider.MediaStore
 import android.util.Log
 import android.widget.Toast
@@ -64,7 +65,7 @@ class ActivityResultCoordinator(
                 if (result.resultCode == AppCompatActivity.RESULT_OK && hasCropped) {
                     val croppedUriString = data?.getStringExtra(CustomCropActivity.EXTRA_CROPPED_URI)
                     croppedUriString?.let { uriString ->
-                        val uri = Uri.parse(uriString)
+                        val uri = uriString.toUri()
                         onCropSuccess(uri)
                     }
                 } else {

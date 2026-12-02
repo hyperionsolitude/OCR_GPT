@@ -2,6 +2,7 @@
 
 package com.ocrgpt
 
+import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -219,16 +220,18 @@ class MainActivity : AppCompatActivity() {
         reviewImageButton.isEnabled = false
     }
 
+    @SuppressLint("ClickableViewAccessibility")
     private fun setupEditText() {
         promptEditText.setVerticalScrollBarEnabled(true)
         promptEditText.setMovementMethod(
             android.text.method.ScrollingMovementMethod
                 .getInstance(),
         )
-        promptEditText.setOnTouchListener { v, _ ->
+        promptEditText.setOnTouchListener { v, event ->
             if (v.hasFocus()) {
                 v.parent.requestDisallowInterceptTouchEvent(canEditTextScrollVertically(promptEditText))
             }
+            if (event.action == MotionEvent.ACTION_UP) v.performClick()
             false
         }
     }
@@ -447,7 +450,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showModelSelectionDialog() {
-        val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_model_selection, null)
+        val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_model_selection, findViewById(android.R.id.content), false)
         val modelsLayout = dialogView.findViewById<LinearLayout>(R.id.layout_models)
         val selectedCountText = dialogView.findViewById<TextView>(R.id.tv_selected_count)
         val selectAllButton = dialogView.findViewById<Button>(R.id.btn_select_all)
@@ -458,7 +461,7 @@ class MainActivity : AppCompatActivity() {
 
         // Create checkboxes for each model
         availableModels.forEach { model ->
-            val modelView = LayoutInflater.from(this).inflate(R.layout.item_model, null)
+            val modelView = LayoutInflater.from(this).inflate(R.layout.item_model, modelsLayout, false)
             val checkbox = modelView.findViewById<CheckBox>(R.id.checkbox_selected)
             val modelNameText = modelView.findViewById<TextView>(R.id.tv_model_name)
             val modelIdText = modelView.findViewById<TextView>(R.id.tv_model_id)
@@ -511,7 +514,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun updateSelectedCount(textView: TextView) {
         val count = modelManager.getModels(true).size
-        textView.text = "Selected: $count models"
+        textView.text = resources.getQuantityString(R.plurals.selected_models_count, count, count)
     }
 
     // Dialogs handled by ApiKeyDialogs / SettingsDialogs
@@ -559,6 +562,7 @@ class MainActivity : AppCompatActivity() {
         dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setTextColor(0xFF4CAF50.toInt())
     }
 
+    @SuppressLint("ClickableViewAccessibility", "SetJavaScriptEnabled")
     private fun setupWebViews() {
         // Setup AI response WebView
         aiResponseWebView.settings.apply {
@@ -592,6 +596,7 @@ class MainActivity : AppCompatActivity() {
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                     // Allow parent to intercept touch events again
                     view.parent.requestDisallowInterceptTouchEvent(false)
+                    if (event.action == MotionEvent.ACTION_UP) view.performClick()
                 }
             }
             // Let the WebView handle the touch event
@@ -914,8 +919,7 @@ class MainActivity : AppCompatActivity() {
     private fun updateUIWithNoTextFound() {
         Log.w("OCR", "No text found in image")
         promptEditText.setText(
-            "No text found in the image. Try:\n- Using a clearer image\n" +
-                "- Ensuring text is well-lit\n- Checking text orientation",
+            getString(R.string.no_text_found_tips),
         )
         updateButtonStates()
         Toast.makeText(this@MainActivity, "No text found in image", Toast.LENGTH_SHORT).show()

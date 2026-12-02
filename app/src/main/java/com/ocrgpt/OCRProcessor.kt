@@ -1,6 +1,7 @@
 package com.ocrgpt
 
 import android.graphics.Bitmap
+import androidx.core.graphics.scale
 import android.util.Log
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
@@ -65,7 +66,7 @@ class OCRProcessor {
                 if (scaleFactor > 1.0) {
                     val newWidth = (width * scaleFactor).toInt()
                     val newHeight = (height * scaleFactor).toInt()
-                    Bitmap.createScaledBitmap(bitmap, newWidth, newHeight, true)
+                    bitmap.scale(newWidth, newHeight)
                 } else {
                     bitmap
                 }
