@@ -1,8 +1,8 @@
 package com.ocrgpt
 
 import android.graphics.Bitmap
-import androidx.core.graphics.scale
 import android.util.Log
+import androidx.core.graphics.scale
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions

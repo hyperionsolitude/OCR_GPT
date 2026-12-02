@@ -450,7 +450,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showModelSelectionDialog() {
-        val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_model_selection, findViewById(android.R.id.content), false)
+        val dialogView =
+            LayoutInflater
+                .from(
+                    this,
+                ).inflate(R.layout.dialog_model_selection, findViewById(android.R.id.content), false)
         val modelsLayout = dialogView.findViewById<LinearLayout>(R.id.layout_models)
         val selectedCountText = dialogView.findViewById<TextView>(R.id.tv_selected_count)
         val selectAllButton = dialogView.findViewById<Button>(R.id.btn_select_all)

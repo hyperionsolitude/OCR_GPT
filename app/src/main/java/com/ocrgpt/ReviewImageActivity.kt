@@ -1,11 +1,10 @@
 package com.ocrgpt
 
-import android.net.Uri
-import androidx.core.net.toUri
 import android.os.Bundle
 import android.widget.Button
 import android.widget.ImageView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.net.toUri
 
 class ReviewImageActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
