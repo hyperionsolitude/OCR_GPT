@@ -970,7 +970,8 @@ class MainActivity : AppCompatActivity() {
 
         // Get the current prompt from the text field (user may have edited it)
         val promptFromUI = promptEditText.text.toString()
-        if (promptFromUI.isNotEmpty() && !promptFromUI.startsWith("No text found") &&
+        if (promptFromUI.isNotEmpty() &&
+            !promptFromUI.startsWith("No text found") &&
             !promptFromUI.startsWith("Processing OCR...")
         ) {
             Log.d("OCR", "Sending prompt to AI: '$promptFromUI'")

@@ -1,5 +1,6 @@
 package com.ocrgpt
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
 import android.content.res.Configuration
@@ -224,6 +225,7 @@ class CustomCropActivity : AppCompatActivity() {
         }
     }
 
+    @SuppressLint("ThreadConstraint")
     private fun processCropImage(
         cropRect: RectF,
         originalBitmap: Bitmap,
