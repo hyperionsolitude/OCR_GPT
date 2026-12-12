@@ -1,6 +1,9 @@
 name: Release
 
 on:
+  schedule:
+    # 03:00 GMT+3 (00:00 UTC) daily
+    - cron: '0 0 * * *'
   push:
     tags:
       - 'v*'
@@ -8,7 +11,7 @@ on:
     inputs:
       version:
         description: 'Release version (e.g., v1.0.0)'
-        required: true
+        required: false
         type: string
 
 jobs:
